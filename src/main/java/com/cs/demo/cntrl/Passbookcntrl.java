@@ -24,7 +24,32 @@ import com.cs.demo.service.PassbookService;
 public class Passbookcntrl {
 
 	 @Autowired
+	 
+	 
 	    private Passbookrepo prepo;
+	 
+	 
+	 // spring ai
+	 
+	 @GetMapping("/todayCollection")
+	 public Double todayCollection() {
+
+	     return prepo.getTodayCollection();
+	 }
+
+	 @GetMapping("/pendingInstallments")
+	 public List<Rdpassbook> pendingInstallments() {
+
+	     return prepo.findByFlag(0);
+	 }
+
+	 @GetMapping("/highestBalance")
+	 public Object highestBalance() {
+
+	     return prepo.highestBalanceCustomer();
+	 }
+	 
+	 
 	 
 	 
 

@@ -22,6 +22,8 @@ public class RduserCntrl {
 	private Rduserropo repo;
 	
 	
+	// spring ai part
+	
 	 @GetMapping("/user/name/{name}")
 	    public Rduser getUserByName(
 	            @PathVariable("name") String name) {
@@ -30,7 +32,22 @@ public class RduserCntrl {
 	                .orElseThrow(() ->
 	                        new RuntimeException("User Not Found"));
 	    }
+	 
+	 
+	 
+	 @GetMapping("/nominee/{name}")
+	 public List<Rduser> getByNominee(
+	         @PathVariable String name) {
+
+	     return repo.findByNname(name);
+	 }
+	 
+	 
+	 
+	 
 	
+	 
+	 
 	
 	 // 🔹 Get all students
     @GetMapping("/rduser")

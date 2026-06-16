@@ -35,6 +35,28 @@ public interface Passbookrepo extends JpaRepository<Rdpassbook , Integer> {
               "where rdpassbook.rid = :rid",
               nativeQuery = true)
              List<UserPassbookDTO> getUserPassbookDetailById(@Param("rid") int rid);
+	  
+	  // spring ai
+	  
+	  @Query("""
+			  SELECT COALESCE(SUM(p.rdamt),0)
+			  FROM Rdpassbook p
+			  WHERE p.rddate = CURRENT_DATE
+			  """)
+			  Double getTodayCollection();
+
+			  List<Rdpassbook> findByFlag(int flag);
+
+			  @Query(value = """
+			  SELECT rid,
+			  SUM(rdamt) total
+			  FROM rdpassbook
+			  GROUP BY rid
+			  ORDER BY total DESC
+			  LIMIT 1
+			  """, nativeQuery = true)
+			  Object highestBalanceCustomer();
+	  
 	
 
 }
